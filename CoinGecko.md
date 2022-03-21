@@ -1,4 +1,3 @@
-###CoinGecko
 
 ### Introduction
 
@@ -18,7 +17,7 @@ For CoinGecko Integration:
 | 4. | /historical | Historical trade data for any given trading pair. |
 
 
-**Endpoint 1 - /pairs (Overview)**
+### Endpoint 1 - /pairs (Overview)
 <details  open>
 <summary>
 The /pairs endpoint provides a summary on cryptoasset trading pairs available on the exchange. 
