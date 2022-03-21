@@ -50,11 +50,15 @@ Endpoint response description:
 </details>
 
 
-**Endpoint 2 - /tickers (Market Info)**
+### Endpoint 2 - /tickers (Market Info)
 <details  open>
 <summary>
 The /tickers endpoint provides 24-hour pricing and volume information on each market pair available on an exchange.
 </summary>
+
+```java
+GET /api/gck/v1/tickers
+```
 
 ```java
 [
@@ -90,11 +94,15 @@ Endpoint response description:
 </details>
 
  
-**Endpoint 3 - /orderbook (Order book depth details)**
+### Endpoint 3 - /orderbook (Order book depth details)
 <details  open>
 <summary>
 The /orderbook/ticker_id endpoint is to provide order book information with at least depth = 100 (50 each side) returned for a given market pair/ticker. 
 </summary>
+
+```java
+GET /api/gck/v1/orderbook
+```
 
 Endpoint parameters:
 |Name|Type|Status|Description|
@@ -145,11 +153,15 @@ Order book response descriptions:
 </details>
 
 
-**Endpoint 4 - /historical_trades (Historical Data)**
+### Endpoint 4 - /historical_trades (Historical Data)
 <details  open>
 <summary>
 The /historical_trades/ticker_id is used to return data on historical completed trades for a given market pair.
 </summary>
+
+```java
+GET /api/gck/v1/historical_trades
+```
 
 Endpoint parameters:
 |Name| Data Type |Category|Description|
@@ -163,7 +175,7 @@ Endpoint parameters:
  
 Example query: 
 ```java
-.../api/historical_trades/BTC_ETH?limit=10
+.../historical_trades/BTC_ETH?limit=10
 ```
 
 ```java
