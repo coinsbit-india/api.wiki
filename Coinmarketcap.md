@@ -37,7 +37,7 @@
 
 **Response**
 
-```javascript
+```java
 [
    {
         "trading_pairs": "YFI_USDT",
@@ -84,7 +84,7 @@
 
 **Response**
 
-```javascript
+```java
 {
     "KNC": {
         "name": "Kyber Network",
@@ -124,7 +124,7 @@
 
 
 **Response:**
-```javascript
+```java
  {
     "QMALL_UAH": {
         "last_price": "1",
@@ -164,7 +164,7 @@
 | asks | decimal | Mandatory | An array containing 2 elements. The ask price and quantity for each ask order. |
 
 **Response:**
-```javascript
+```java
  {  
    "timestamp":"1585177482652",
    "bids":[  
@@ -219,7 +219,7 @@
 | type | string | Mandatory |
 
 **Response:**
-```javascript
+```java
  [
     {
         "type": "sell",
