@@ -1,4 +1,3 @@
-###Coinmarketcap
 
 **For exchanges looking to integrate with CoinMarketCap, here are some guidelines.**
 
