@@ -22,10 +22,11 @@ For CoinGecko Integration:
 <summary>
 The /pairs endpoint provides a summary on cryptoasset trading pairs available on the exchange. 
 </summary>
+**GET** /api/gck/v1/pairs
 
-For example, for QMALL_UAH:
+_For example, for QMALL_UAH_:
 
-```javascript
+```java
   [
     {
         "ticker_id": "QMALL_UAH",
