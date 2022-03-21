@@ -26,8 +26,7 @@ The /pairs endpoint provides a summary on cryptoasset trading pairs available on
 ```java
 GET /api/gck/v1/pairs
 ```
-
-_For example, for QMALL_UAH_:
+Example responce:
 
 ```java
   [
@@ -59,7 +58,7 @@ The /tickers endpoint provides 24-hour pricing and volume information on each ma
 ```java
 GET /api/gck/v1/tickers
 ```
-
+Example responce:
 ```java
 [
 {
@@ -115,7 +114,7 @@ Example query:
 ```java
 .../orderbook/BTC_ETH?depth=200
 ```
-
+Example responce:
 ```java
 {  
    "ticker_id": "BTC_ETH",
@@ -177,7 +176,7 @@ Example query:
 ```java
 .../historical_trades/BTC_ETH?limit=10
 ```
-
+Example responce:
 ```java
 "buy": [  
    {        
