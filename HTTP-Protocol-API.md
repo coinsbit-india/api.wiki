@@ -23,51 +23,7 @@
     - [My Order History](#my-order-history)
 
 
-- [WebSoket Protocol API](#websoket-protocol-api)
 
-  - [Web-Soket Authorization](#web-soket-authorization)
-  - [Basic WS structure](#basic-ws-structure)
-  - [PING-PONG Method](#ping-pong-method)
-  - [System Time Method](#system-time-method)
-
-
-  - [KLine methods for Graph](#kline-methods-for-graph)
-    - [KLine Query Method](#kline-query-method)
-    - [KLine Subscribe Method](#kline-subscribe-method)
-    - [KLine Unsubscribe Method](#kline-unsubscribe-method)
- 
-  - [Market Price Methods](#market-price-methods)
-    - [Market Price Query Method](#market-price-query-method)
-    - [Market Price Subscribe Method](#market-price-subscribe-method)
-    - [Market Price Unsubscribe Method](#market-price-unsubscribe-method)
-
-  - [Market Status Methods](#market-status-methods)
-    - [Market Status Query Method](#market-status-query-method)
-    - [Market Status Subscribe Method](#market-status-subscribe-method)
-    - [Market Status Unsubscribe Method](#market-status-unsubscribe-method)
-
-  - [Deals Methods](#deals-methods)
-    - [Deals Query Method](#deals-query-method)
-    - [Deals Subscribe Method](#deals-subscribe-method)
-    - [Deals Unsubscribe Method](#deals-unsubscribe-method)
-  - [Depth Methods](#depth-methods)
-    - [Depth Query Method](#depth-query-method)
-    - [Depth Subscribe Method](#depth-subscribe-method)
-    - [Depth Unsubscribe Method](#depth-unsubscribe-method)
-
-  - [Trade User Balances Methods](#trade-user-balances-methods)
-    - [Asset Query Method](#asset-query-method)
-    - [Asset Subscribe Method](#asset-subscribe-method)
-    - [Asset Unsubscribe Method](#asset-unsubscribe-method)
-
-  - [Active Orders and Orders History Methods](#active-orders-and-orders-history-methods)
-    - [Order Query Method](#order-query-method)
-    - [Order History Method](#order-history-method)
-    - [Order Subscribe Method](#order-subscribe-method)
-    - [Order Unsubscribe Method](#order-unsubscribe-method) 
-	
-	
- 
 # HTTP Protocol API
 
   <details open>
