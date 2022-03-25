@@ -147,6 +147,171 @@ public function callApi()
     return response()->json(['result' => json_decode($res->getBody()->getContents())]);
 }
 ```
+**Nest.js or Node.js**
+  <details  open>
+  <summary>
+  </summary>
+  
+  
+```javascript
+
+import { HttpService, Injectable } from '@nestjs/common';
+import * as crypto from 'crypto';
+import { AxiosResponse } from 'axios';
+
+export interface InvoicePayload {
+  success: boolean;
+  message: string;
+  result: {
+    invoice: string;
+    redirect_link: string;
+    ticker: string;
+    payment_method: string | null;
+    invoiceAmount: string;
+    success_url: string | null;
+    error_url: string | null;
+    order_number: string;
+    callback_url: string | null;
+  };
+  code: number;
+}
+
+@Injectable()
+export class PaymentService {
+  constructor(private http: HttpService) {}
+  createInvoice(): Promise<AxiosResponse<InvoicePayload>> {
+    const now = Date.now();
+    const input = {
+      callback_url: 'https://callback.url',
+      success_url: 'https://google.com/',
+      error_url: 'https://google.com/',
+      invoiceAmount: '100',
+      order_number: 'test',
+      request: '/api/v1/merchant/ipn_create',
+      ticker: 'ETH',
+      nonce: now,
+    };
+    const secret = '';
+    const apiKey = '';
+    const baseUrl = 'https://api.coinsbit.io';
+    const payload = JSON.stringify(input, null, 0);
+    console.log(payload);
+    const jsonPayload = Buffer.from(payload).toString('base64');
+    const encrypted = crypto.createHmac('sha512', secret).update(jsonPayload).digest('hex');
+    return this.http
+      .post<InvoicePayload>(`${baseUrl}/api/v1/merchant/ipn_create`, input, {
+        headers: {
+          'Content-type': 'application/json',
+          'X-TXC-APIKEY': apiKey,
+          'X-TXC-PAYLOAD': jsonPayload,
+          'X-TXC-SIGNATURE': encrypted,
+        },
+      })
+      .toPromise();
+  }
+}
+
+```
+  </details>
+
+**JAVA**
+<details  open>
+  <summary>
+  </summary>
+
+```java
+
+
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.specification.RequestSpecification;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.security.InvalidKeyException;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
+import java.util.Formatter;
+
+import static io.restassured.RestAssured.given;
+
+public class AuthencationRA {
+
+    private static final String REQUEST_URL = "https://coinsbit.io";
+    private static final String API_PATH = "/api/v1/account/balance";
+
+    private static final String API_KEY = " ";
+    private static final String API_SECRET = " ";
+
+
+    public static void main(String[] args) throws Exception {
+/*
+        for example, the POST request is taken 'My Specific Trade Balance'
+        API_PATH - /api/v1/account/balance
+        Request:
+        {
+            "request": "/api/v1/account/balance",
+            "currency": "ETH",
+            "nonce": "1636632351778" //<- TimeStamp
+        }
+*/
+        String dataJson =
+                String.format("{\"request\":\"%1$s\",\"currency\":\"%2$s\",\"nonce\":\"%3$s\"}",
+                API_PATH,
+                "ETH",
+                System.currentTimeMillis());
+
+        // Create payload and signature ----------------------------------------------------------------------------
+        String payload = Base64.getEncoder().encodeToString(dataJson.getBytes());
+        String signature = calcSignature(payload);
+
+
+        /**
+         * Request Specification for Authencation
+         * Content-Type     - application/json
+         * X-TXC-APIKEY     - public key (keyAPI)
+         * X-TXC-PAYLOAD    - where payload is base64-encoded body data
+         * X-TXC-SIGNATURE  - where signature is hex(HMAC_SHA512(payload), key=API_SECRET))
+         */
+        RequestSpecification requestSpecificForPublicPOST = new RequestSpecBuilder()
+                .addHeader("Content-type", "application/json")
+                .addHeader("X-TXC-APIKEY", API_KEY)
+                .addHeader("X-TXC-PAYLOAD", payload)
+                .addHeader("X-TXC-SIGNATURE", signature)
+                .setBaseUri(REQUEST_URL)
+                .build();
+
+        // the operation of sending and receiving a request ------------------------------------------------------------
+        given()
+                .spec(requestSpecificForPublicPOST).body(dataJson).log().all()
+                .when().post(API_PATH)
+                .then().log().body().statusCode(200);
+    }
+
+    /**
+     * @param data - is base64-encoded body data
+     * @return - signature is hex(HMAC_SHA512(data), key=API_SECRET))
+     * @throws NoSuchAlgorithmException - NoSuchAlgorithmException
+     * @throws InvalidKeyException      - InvalidKeyException
+     */
+    private static String calcSignature(String data) throws NoSuchAlgorithmException, InvalidKeyException {
+
+        final String SHA512 = "HmacSHA512";
+        SecretKeySpec secretKeySpec = new SecretKeySpec(API_SECRET.getBytes(), SHA512);
+        Mac mac = Mac.getInstance(SHA512);
+        mac.init(secretKeySpec);
+
+        byte[] bytes = mac.doFinal(data.getBytes());
+        Formatter formatter = new Formatter();
+        for (byte b : bytes) {
+            formatter.format("%02x", b);
+        }
+
+        return formatter.toString();
+    }
+}
+
+```
+
   </details>
 
 
