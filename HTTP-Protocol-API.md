@@ -216,7 +216,7 @@ export class PaymentService {
 ```
   </details>
 
-**JAVA**
+**JAVA (with RestAssured)**
 <details  open>
   <summary>
   </summary>
@@ -238,7 +238,7 @@ import static io.restassured.RestAssured.given;
 
 public class AuthencationRA {
 
-    private static final String REQUEST_URL = "https://coinsbit.io";
+    private static final String REQUEST_URL = "https://api.coinsbit.io";
     private static final String API_PATH = "/api/v1/account/balance";
 
     private static final String API_KEY = " ";
@@ -313,11 +313,7 @@ public class AuthencationRA {
 }
 
 ```
-
-  </details>
-
-
-
+</details>
 
 
 ## Return Codes of Errors
