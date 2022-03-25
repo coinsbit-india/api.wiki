@@ -13,10 +13,8 @@
  
   - [Private Data Methods](#public-data-methods)
     - [Create new Limit Order](#create-new-limit-order)
-    - [Create new Market Order](#create-new-market-order)
     - [Cancel Order](#cancel-order)
     - [My Active Orders](#my-active-orders)
-
     - [My All Trade Balances](#my-all-trade-balances)
     - [My Specific Trade Balance](#my-specific-trade-balance)
     - [Get My Order Info](#get-my-order-info)
@@ -44,8 +42,6 @@ This method provides information via `GET`. The response will return all the inf
 - [List of Graphic Data KLine](#list-of-graphic-data-kline) - returns data on charts - is used to create personal charts, control market trends.
 
 
-
-
 **Public Methods Via `POST`:**
 
 First of all to use `POST` methods check how to made [HTTP Authorization](#http-authorization)
@@ -60,8 +56,6 @@ Use next methods via `POST` and obtain full information:
 - [List of Graphic Data KLine](#list-of-graphic-data-kline)
 
 
-
-
 **Private Methods:**
 
 All of this methods can be use only with `POST`. Before using check [HTTP Authorization](#http-authorization)
@@ -71,7 +65,6 @@ All of this methods can be use only with `POST`. Before using check [HTTP Author
 - [Create new Market Order](#create-new-market-order) - is used to create a Market Order with the specified parameters; if successful, it returns information about the placed order.
 - [Cancel Order](#cancel-order) - used to close the placed Limit Order with the ID of the placed order, if successful, returns information about the closed order.
 - [My Active Orders](#my-active-orders) - used to obtain information on the user's active orders, if successful, it returns a list of active orders.
-
 - [My All Trade Balances](#my-all-trade-balances) - returns the entire list of user balances - used to control all balances.
 - [My Specific Trade Balance](#my-specific-trade-balance) - returns the balance for the specified coin - used to control a specific coin, as a faster alternative to the first method.
 - [Get My Order Info](#get-my-order-info) - returns information about a specific order of a specific user - used to track the status of an order.
