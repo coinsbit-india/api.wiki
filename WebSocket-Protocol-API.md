@@ -1,5 +1,3 @@
-# WebSoket Protocol API
-
 The API is based on JSON RPC of Websocket protocol. 
 Repeated subscription will be cancelled for the same data type.
 
