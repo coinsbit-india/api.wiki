@@ -331,6 +331,82 @@ public class AuthencationRA {
 * HTTP `403` return code is used when the request made to Forbidden data from user without necessary permissions;
 * HTTP `404` return code is used when the request made with undefined data and service can Not Found data for response.
 
+***
+### Errors messages:
+**"Invalid payload"** - this error occurs when the data that was provided in the body of the request doesn't match the base64-decoded payload.
+```java
+{
+     "message": [
+         [
+             "Invalid payload."
+         ]
+     ],
+     "result": [],
+     "success": false
+}
+```
+**"Nonce not provided."** - this error occurs if your request is missing "nonce" in the request body.
+```java
+{
+    "message": [
+        [
+            "Nonce not provided."
+        ]
+    ],
+    "result": [],
+    "success": false
+}
+```
+**"Request not provided."** - this error occurs if your request is missing "request" path in the request body.
+```java
+{
+    "message": [
+        [
+            "Request not provided."
+        ]
+    ],
+    "result": [],
+    "success": false
+}
+```
+**"Unauthorized request."** - this error occurs if the request was signed incorrectly.
+```java
+{
+    "message": [
+        [
+            "Unauthorized request."
+        ]
+    ],
+    "result": [],
+    "success": false
+}
+```
+**"This action is unauthorized. Enable your key in API settings"** - this error occurs when you are using disabled API key.
+```java
+{
+    "message": [
+        [
+            "This action is unauthorized. Enable your key in API settings"
+        ]
+    ],
+    "result": [],
+    "success": false
+}
+```
+**"Invalid payload"** - this error occurs when the data that was provided in the body of the request doesn't match the base64-decoded payload.
+```java
+{
+     "message": [
+         [
+             "Invalid payload."
+         ]
+     ],
+     "result": [],
+     "success": false
+}
+```
+  </details>
+
   </details>
 
 
