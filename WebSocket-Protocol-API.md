@@ -1,7 +1,3 @@
-# Menu
-
-
-
 # WebSoket Protocol API
 
 The API is based on JSON RPC of Websocket protocol. 
