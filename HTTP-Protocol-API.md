@@ -147,6 +147,8 @@ public function callApi()
     return response()->json(['result' => json_decode($res->getBody()->getContents())]);
 }
 ```
+</details>
+
 **Nest.js or Node.js**
   <details  open>
   <summary>
