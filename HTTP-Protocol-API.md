@@ -62,7 +62,6 @@ All of this methods can be use only with `POST`. Before using check [HTTP Author
 
 
 - [Create new Limit Order](#create-new-limit-order) - used to create a Limit Order with the specified parameters, if successful, returns information about the placed order.
-- [Create new Market Order](#create-new-market-order) - is used to create a Market Order with the specified parameters; if successful, it returns information about the placed order.
 - [Cancel Order](#cancel-order) - used to close the placed Limit Order with the ID of the placed order, if successful, returns information about the closed order.
 - [My Active Orders](#my-active-orders) - used to obtain information on the user's active orders, if successful, it returns a list of active orders.
 - [My All Trade Balances](#my-all-trade-balances) - returns the entire list of user balances - used to control all balances.
@@ -1035,85 +1034,6 @@ dealFee | STRING  | Deal Fee of Order
 ```
 
 </details>
-
-
-
-### Create new Market Order
-
-  <details open>
-  <summary>
-  </summary>
-
-```
-/api/v1/order/new_market
-```
-
-
-**Request Parameters:**
-
-Name | Type | Mandatory | Description
------------- | ------------ | ------------ | ------------
-market | STRING | YES | Any Market
-direction | STRING | YES |  sell or buy
-amount | STRING | YES | Order amount in 1st Ticker of Pair
-
-
-**Request:**
-
-```javascript
-{
-  "market": "ETH_BTC",
-  "direction": "buy", // or "sell"
-  "amount": 100,
-}
-```
-
-**Response Parameters:**
-
-
-Name | Type  | Description
------------- | ------------ | ------------ 
-orderId | STRING  | ID of placed order
-market | STRING  |  Market of placed order
-price | STRING  | Price of placed order
-side | STRING  | Side of placed order
-type | STRING  | Type of placed order
-timestamp | NUMERIC  | Time of placed order
-dealMoney | STRING  | Order Amount in 2st Ticker of Pair 
-dealStock | STRING  | Order Amount in 1st Ticker of Pair
-amount | STRING  | Order Amount in 1st Ticker of Pair
-takerFee | STRING  | Order Taker Fee
-makerFee | STRING  | Order Maker Fee
-left | STRING  | Order left amount - shows how much left in order; if = 0 - order finished
-dealFee | STRING  | Deal Fee of Order
-
-
-**Response:**
-```javascript
-{
-   "success":true,
-   "message":"",
-   "result":{
-      "orderId":39325112,
-      "market":"BTC_USD",
-      "price":"0",
-      "side":"buy",
-      "type":"market",
-      "timestamp":1583265553.375065,
-      "dealMoney":"9.9999262264853952",
-      "dealStock":"0.00114336",
-      "amount":"10",
-      "takerFee":"0.002",
-      "makerFee":"0",
-      "left":"0.0000737735146048",
-      "dealFee":"0.019999852452970790"
-   },
-   "code":200
-}
-```
-
-</details>
-
 
 ### Cancel Order
 
