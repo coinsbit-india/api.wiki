@@ -320,13 +320,14 @@ public class AuthencationRA {
   <summary>
   </summary>
 	
-
+### Return Codes
+***
 * HTTP `200` return code is used when the Succesful responce;
 * HTTP `401` return code is used when the request made by Unauthorized user;
 * HTTP `403` return code is used when the request made to Forbidden data from user without necessary permissions;
 * HTTP `404` return code is used when the request made with undefined data and service can Not Found data for response.
 
-***
+
 ### Errors messages:
 **"Invalid payload"** - this error occurs when the data that was provided in the body of the request doesn't match the base64-decoded payload.
 ```java
